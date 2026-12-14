@@ -1,0 +1,25 @@
+#runPanel {
+  display:flex;flex-direction:column;min-height:0;overflow:hidden;
+  border:1px solid #28756c;border-radius:10px;background:#070f1af7;color:#d9fcf4;
+  font:14px/1.4 Consolas,monospace;box-shadow:0 6px 20px #0006;
+}
+#viewport>#runPanel {position:absolute;z-index:6;left:14px;bottom:78px;width:min(520px,calc(100% - 28px));height:min(32%,260px);min-height:140px}
+#viewport:has(>#runPanel:not([hidden])) .mini {visibility:hidden}
+#editor>#runPanel {flex:0 0 38%;border-radius:0;border-width:1px 0 0}
+#runPanel .row {padding:4px 10px;gap:9px;background:#10252e;color:#95ffe0}
+#runPanel button,#runPanel input {font:inherit;padding:4px 8px;background:#091922;color:#d9fcf4;border:1px solid #34615f;border-radius:5px}
+#runPanel button:hover {border-color:#83fcd6}
+#runPanel button:disabled {opacity:.5}
+#runPanel input,#programName {flex:1;min-width:0}
+#programName {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#runPanel #stopRun,#runState.failed {color:#ff9096}
+#runOutput,#trustPath {white-space:pre-wrap;overflow-wrap:anywhere;margin:0;overflow:auto;padding:8px 12px;font:inherit;user-select:text}
+#runOutput {flex:1}
+#runTrust {max-width:min(92vw,520px);background:var(--panel);color:inherit;border:1px solid var(--cyan);padding:22px;border-radius:14px}
+#runTrust::backdrop {background:#020819bc}
+#trustPath {background:#071423;color:#90ffe8;max-height:28vh;font-family:Consolas,monospace}
+#runTrust .row {justify-content:flex-end}
+#runFile,#editor #runDraft {color:#89ffce;background:#10382f;border:1px solid #308468}
+.actions:has(#runFile:not([hidden])) {flex-wrap:wrap;gap:5px}
+.actions:has(#runFile:not([hidden])) button {padding:7px}
+#runPanel[hidden],#runFile[hidden] {display:none!important}
