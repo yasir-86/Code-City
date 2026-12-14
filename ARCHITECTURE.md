@@ -13,7 +13,7 @@ Code City runs one Python session per window, with a local HTML and WebGL2 clien
 
 `scanner.Project` owns the canonical root, optional file allowlist, folder rules and per-file cache. A traversal skips ignored files, virtual environments, generated folders and reparse points. Explicit file mode never lists siblings. Rules from readable nested ignore files are cached. A folder with unreadable rules is skipped. The scan records eligible empty folders as well as files.
 
-`python_index.py` accepts decoded text, checks compilation, visits the AST and attaches diagnostics to the smallest known enclosing symbol. The compiler output is discarded. Project imports and entry points are never executed. Room zero represents the module. Methods, async functions, nested functions and classes without direct methods have rooms. Repeated symbols are distinguished by line. Ambiguous syntax failures stay on the building.
+`python_index.py` accepts decoded text, checks compilation, visits the AST and attaches diagnostics to the smallest known enclosing symbol. The compiler output is discarded. Indexing never executes imports or entry points. Room zero represents the module. Methods, async functions, nested functions and classes without direct methods have rooms. Repeated symbols are distinguished by line. Ambiguous syntax failures stay on the building.
 
 The project cache uses relative path and a stamp of modification time, byte length and file identity. A visible client polls every 1.1 seconds by default. A changing scan gets one settling pass. A quiet model request returns 304. For a known preceding ETag in the same project and report revision, the server sends the new path order and only changed file records. Missing paths disappear. An unknown ETag gets the complete model. Selection follows a path or, for a rename, the previous file identity when available.
 
@@ -25,6 +25,10 @@ The project cache uses relative path and a stamp of modification time, byte leng
 - `web/ui/construction.js` requests folders and submits one filename and a project-relative directory key. `creation.py` rescans before accepting the key. It validates the revision, filename, root, links, ignore rules and file limit, then opens the path in exclusive binary creation mode. Creation writes an empty file immediately. The client waits for the index, selects the lot, enters the room if WebGL is available and opens the normal editor.
 - `web/ui/draft.js` provides the shared screen and editor presentation. `editor.js` owns commands, save, compare, reload and discard. `editing.Draft` validates the active token, indexed path, file identity, content and encoding. Saving flushes a temporary sibling and replaces the original. External changes leave the draft available for comparison.
 - `ide_link.py` discovers and launches optional PyCharm executables using separate arguments. `reports.py` parses XML and SARIF snapshots. The session associates findings with indexed stamps and counts stale findings separately. Local parser diagnostics work without any report.
+
+## Program execution
+
+The inspector and editor share one console in web/ui/runner.js. Run sends a revision and indexed path. runner.py reuses editing.snapshot validation, checks the current draft and asks for project and interpreter approval. Only the server chooses the executable. A separate process receives line input through a bounded queue. A reader drains both output streams even when the console is hidden. A Windows job closes the child tree on Stop or shutdown. The client polls only during runs. The renderer resolves the running path against current lots and sends its ID and effect phase as uniforms without rebuilding meshes.
 
 ## World and graphics
 

@@ -1,4 +1,4 @@
-CODE CITY 1.0  /  WINDOWS
+CODE CITY 1.1  /  WINDOWS
 Made by Codex as a fun project.
 
 1. Extract the whole ZIP to a folder you can keep. Do not run it inside the ZIP.
@@ -12,7 +12,10 @@ Made by Codex as a fun project.
    Ctrl+S saves to your original .py file. Done returns to the room.
    Save pending changes in other editors first. Compare disk helps with conflicts.
 
-6. Inside a Pixel building, click the arcade cabinet or press G for Volt Drift.
+6. Select your own building and click Run or press F5. Save edits first.
+   Only trust known projects. Code runs with your Windows permissions.
+   Toggle Run animation in Settings > Graphics. It starts off.
+7. Inside a Pixel building, click the arcade cabinet or press G for Volt Drift.
    Slide with the arrow keys or WASD. Collect every gold cell. Esc returns to code.
 
 The demo and Preview Demo.html are read-only. For the desktop window use

@@ -9,7 +9,7 @@ import subprocess
 from scanner import read_source, is_link
 from code_city import HERE, Project, page
 
-VERSION = "1.0"
+VERSION = "1.1"
 ROOT = f"Code City {VERSION}/"
 CORE = f"Code-City-v{VERSION}-Windows.zip"
 GENERATED = {"Code City.exe", "Preview Demo.html"}

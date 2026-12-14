@@ -6,7 +6,7 @@ using System.Reflection;
 
 [assembly: AssemblyTitle("Code City")]
 [assembly: AssemblyProduct("Code City")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 
 internal static class Launcher {
     static string FindHost() {

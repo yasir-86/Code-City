@@ -1,4 +1,12 @@
-# Code City 1.0
+# Code City changes
+
+## 1.1
+
+- Run saved Python files from buildings or the laptop with F5, input and Stop.
+- Added optional launch effects, static running lights and a project trust prompt.
+- Lowered the Ride camera and added visible traffic around all four block edges.
+
+## 1.0
 
 First public release · Made by Codex as a fun project · 14 December 2026
 

@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Code City 1.0</title><style>/*web/styles/style.css*/
+<title>Code City 1.1</title><style>/*web/styles/style.css*/
 /*web/styles/themes.css*/
 /*web/styles/editor.css*/
+/*web/styles/runner.css*/
 /*web/styles/construction.css*/
 /*web/themes/pixel.css*/
 /*web/themes/glass.css*/
@@ -29,6 +30,12 @@
  </section>
  <section id="viewport">
   <canvas id="city" tabindex="0" aria-label="City. Drag to rotate, Shift drag to pan, scroll to zoom."></canvas>
+  <section id="runPanel" hidden aria-label="Python console">
+   <div class="row"><b id="programName"></b><span id="runState" role="status"></span>
+    <button id="stopRun">Stop</button><button id="hideRun" title="Hide console" aria-label="Hide console">&#215;</button></div>
+   <pre id="runOutput" tabindex="0"></pre>
+   <form id="lineForm" class="row"><span>&gt;</span><input id="runInput" autocomplete="off" maxlength="4096" aria-label="Python input" placeholder="Input for your program"><button id="sendLine">Send</button></form>
+  </section>
   <div id="laptop" aria-hidden="true"></div>
   <div id="callout" hidden></div>
   <div id="tools" class="glass">
@@ -56,7 +63,7 @@
   <h1 id="filename"></h1>
   <div id="path"></div>
   <div id="meta"></div>
-  <div class="actions"><button id="edit" class="online" data-icon="edit" title="Edit this file (Ctrl+E)">Edit</button><button id="focus" data-icon="focus">Focus</button><button id="jump" class="primary online" data-icon="jump">Open in PyCharm</button></div>
+  <div class="actions"><button id="runFile" hidden class="online" title="Run saved file (F5)">&#9654; Run</button><button id="edit" class="online" data-icon="edit" title="Edit this file (Ctrl+E)">Edit</button><button id="focus" data-icon="focus">Focus</button><button id="jump" class="primary online" data-icon="jump">Open in PyCharm</button></div>
   <button class="online" id="firstHome" data-icon="folder" hidden>Choose default folder…</button>
   <div class="roomPane"><div class="row section"><b>Rooms</b><small id="roomCount"></small></div>
   <div id="rooms"></div></div>
@@ -73,7 +80,7 @@
   </div>
  </aside>
 </main>
-<footer><span id="state"></span><span id="counts"></span><button id="limits"></button><span class="space"></span><span id="meter" hidden></span><button id="link"></button><span class="version">v1.0</span></footer>
+<footer><span id="state"></span><span id="counts"></span><button id="limits"></button><span class="space"></span><span id="meter" hidden></span><button id="link"></button><span class="version">v1.1</span></footer>
 <div id="switcher" class="popup" hidden>
  <div class="row"><b>Switch workspace</b><button class="close" aria-label="Close projects">×</button></div>
  <button class="online" id="switchFolder" data-icon="folder">Open project folder</button>
@@ -120,7 +127,7 @@
 </dialog>
 <dialog id="editor" aria-labelledby="editTitle">
  <div class="editHead"><div data-icon="edit" class="editIcon"></div><div class="editPath"><b id="editTitle"></b><small id="fullPath"></small></div>
- <span id="previewAction"></span><button id="expandEdit" hidden>Expand</button><button id="saveCode" class="primary">Save <kbd>Ctrl S</kbd></button>
+ <span id="previewAction"></span><button id="expandEdit" hidden>Expand</button><button id="runDraft" title="Run saved file (F5)">&#9654; Run</button><button id="saveCode" class="primary">Save <kbd>Ctrl S</kbd></button>
  <button id="doneEdit">Done</button></div>
  <div class="editTools"><span id="editStatus" aria-live="polite"></span><span class="space"></span>
  <button id="findEdit" data-icon="search" title="Find (Ctrl+F)">Find</button>
@@ -133,6 +140,12 @@
  <div class="editFoot"><span id="caret"></span><span id="encoding"></span><span class="space"></span>
  <label>Indent <select id="tabSize"><option value="4">4 spaces</option><option value="2">2 spaces</option><option value="tab">Tabs</option></select></label>
  <span>Python</span></div>
+</dialog>
+<dialog id="runTrust" aria-labelledby="trustHeading">
+ <form method="dialog"><h2 id="trustHeading">Run code from this project?</h2>
+ <pre id="trustPath"></pre>
+ <p>Only continue if you trust this project and its interpreter. They can read and change your files and access the network. This permission lasts until you switch projects or close Code City.</p>
+ <div class="row"><button value="no" autofocus>Cancel</button><button class="primary" value="yes" id="approveRun">Trust and run</button></div></form>
 </dialog>
 <dialog id="construction" aria-labelledby="buildingTitle">
  <form id="buildingForm">
@@ -172,6 +185,7 @@ const limits=/*limits.json*/;
 /*web/render/frames.js*/
 /*web/city/input.js*/</script><script>/*web/ui/workspace.js*/</script><script>/*web/ui/draft.js*/
 /*web/ui/editor.js*/
+/*web/ui/runner.js*/
 /*web/ui/construction.js*/
 /*web/ui/icons.js*/
 /*web/ui/selection.js*/

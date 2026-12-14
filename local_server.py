@@ -91,6 +91,9 @@ def make_server(session,port=0,autoclose=False):
                     last_seen[0]=time.monotonic()
                     return self.send_json({'ok':True})
                 if action=='close':
+                    # A refreshed window must not lose control of a running child.
+                    with session.lock:
+                        session.runner.reset()
                     if autoclose:
                         closing.set()
                         threading.Timer(1.5,lambda:closing.is_set() and self.server.shutdown()).start()

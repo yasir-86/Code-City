@@ -72,7 +72,7 @@ def browser_app():
 def run_window(url,editing=lambda:False):
     if webview:=offline_webview():
         try:
-            window=webview.create_window('Code City 1.0',url,width=1540,height=950,min_size=(760,520),background_color='#080d19')
+            window=webview.create_window('Code City 1.1',url,width=1540,height=950,min_size=(760,520),background_color='#080d19')
             def guard_close():
                 window.confirm_close=editing()
             window.events.closing+=guard_close

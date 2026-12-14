@@ -50,6 +50,6 @@ The Windows workflow in `.github/workflows/windows.yml` runs the unit tests, com
 ## Release checklist
 
 1. Update the version in `build.py`, `Launcher.cs`, `desktop.py`, `city.html`, the launch notes, README, workflow archive names and changelog. Review the release manifest and dependency checksums.
-2. Follow the [build steps](README.md#build-and-verify) from clean source. Keep output outside the source directory. Extract the ZIP into a new path containing spaces and Unicode. Check folder selection, creation, save and close on Windows.
+2. Follow the [build steps](GUIDE.md#build-and-verify) from clean source. Keep output outside the source directory. Extract the ZIP into a new path containing spaces and Unicode. Check folder selection, creation, save and close on Windows.
 3. Test the smallest window, no IDE, reduced motion, a linked IDE if available, and the offline demo. Include test scope and performance observations with your change.
 4. Before a public release, confirm distribution permissions and third-party notices, review the repository contents for private material, and decide whether to sign the Windows launcher. The source package includes offline wheels. Treat them as third-party binaries.

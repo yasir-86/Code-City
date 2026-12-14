@@ -1,5 +1,6 @@
 """Local Python project explorer and editor. Python 3.10+."""
 import argparse
+from contextlib import ExitStack
 import hashlib
 import json
 from pathlib import Path
@@ -16,6 +17,7 @@ from pickers import dialog, picker
 
 from creation import can_create, handle_creation
 from editing import Draft
+from runner import Runner
 from scanner import LIMITS, Project, inspect_file, checked_path, is_link, read_source
 
 HERE = Path(__file__).resolve().parent
@@ -24,6 +26,7 @@ HERE = Path(__file__).resolve().parent
 class CitySession:
     def __init__(self,path,ide='',desktop=False,persist=True):
         self.edit=None
+        self.runner=Runner()
         self.home_file=state_dir()/'v08'/'startup.json'
         self.home=''
         self.start_notice=''
@@ -87,6 +90,7 @@ class CitySession:
             raise ValueError('That project folder no longer exists.')
         with self.lock:
             self.project=Project(path,previews=False)
+            self.runner.reset()
             self.edit=None
             self.revision+=1
             self.clear_report()
@@ -292,6 +296,8 @@ class CitySession:
             self.switch(HERE/'demo')
             return {'ok':True}
         with self.lock:
+            if name in {'run', 'run_status', 'run_input', 'run_stop'}:
+                return self.runner.action(self, name, body)
             if name in {'folders', 'create_file'}:
                 return handle_creation(self.project, body, self.revision, create=name == 'create_file')
             if name=='pin_home':
@@ -347,7 +353,8 @@ def main():
         raise ValueError(f'No such folder or Python file: {path}')
     session=CitySession(path,ide=args.pycharm,desktop=args.desktop,persist=not args.no_browser)
     server,url=make_server(session,args.port,not args.desktop and not args.no_browser)
-    with server:
+    with ExitStack() as stack, server:
+        stack.callback(session.runner.reset)
         if args.desktop and not args.no_browser:
             worker=threading.Thread(target=server.serve_forever,daemon=True)
             worker.start()

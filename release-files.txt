@@ -9,6 +9,7 @@ Code City.ico
 Launch Code City.cmd
 Launcher.cs
 Open Python Project.cmd
+GUIDE.md
 README.md
 START HERE.txt
 Start Code City.cmd
@@ -86,6 +87,7 @@ preferences.py
 python_index.py
 release-files.txt
 reports.py
+runner.py
 scanner.py
 tests/benchmark.py
 tests/construction_windows.py
@@ -98,6 +100,7 @@ tests/resource_project.py
 tests/resource_usage.py
 tests/room_bench.py
 tests/rooms_windows.py
+tests/run_windows.py
 tests/sky_windows.py
 tests/styles_windows.py
 tests/test_code_city.py
@@ -105,6 +108,7 @@ tests/test_creation.py
 tests/test_display.py
 tests/test_edit.py
 tests/test_release.py
+tests/test_runner.py
 tests/test_upgrade.py
 tests/test_workspace.py
 tests/ui_smoke.py
@@ -132,6 +136,7 @@ web/render/signs.js
 web/render/webgl.js
 web/styles/construction.css
 web/styles/editor.css
+web/styles/runner.css
 web/styles/style.css
 web/styles/themes.css
 web/themes/copper.css
@@ -145,6 +150,7 @@ web/ui/draft.js
 web/ui/editor.js
 web/ui/icons.js
 web/ui/model.js
+web/ui/runner.js
 web/ui/selection.js
 web/ui/settings.js
 web/ui/transport.js
