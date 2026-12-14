@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code City 1.0</title><style>/*web/styles/style.css*/
+/*web/styles/themes.css*/
+/*web/styles/editor.css*/
+/*web/styles/construction.css*/
+/*web/themes/pixel.css*/
+/*web/themes/glass.css*/
+/*web/themes/terminal.css*/
+/*web/themes/copper.css*/
+/*web/themes/paper.css*/</style></head>
+<body>
+<header>
+ <div class="brand"><svg width="34" height="36" viewBox="0 0 34 36" fill="none" stroke-width="3" stroke-linejoin="round"><path d="M3 29V15l6-3v14m5 4V6l6-3v23" stroke="#54f5fa"/><path d="M25 29V13l6 3v13L17 34 3 29" stroke="#af83ff"/></svg><b>CODE <span>CITY</span></b></div>
+ <button id="project" title="Switch project"><span id="projectName">Demo</span>⌄</button>
+ <div class="searchbox"><span data-icon="search"></span><input type="search" id="search" autocomplete="off" placeholder="Search project" title="Search files, classes and rooms" aria-label="Search project" aria-controls="results"><kbd>/</kbd></div>
+ <button id="issues" aria-label="Issues"><span id="errs"></span><span id="warns"></span></button>
+ <button id="newBuilding" hidden aria-label="New building" title="Create a Python file (Ctrl+N)">＋<span> New .py</span></button>
+ <button id="openFile" class="online" title="Open Python files (Ctrl+O)" aria-label="Open Python files" data-icon="file">Open .py</button>
+ <button id="open" class="primary online" title="Open project folder (Ctrl+Shift+O)" aria-label="Open project folder"><span data-icon="folder"></span><span>Open project</span></button>
+ <button id="settings" title="Settings and reports" aria-label="Settings and reports" data-icon="gear"></button>
+</header>
+<main>
+ <section id="explorer" hidden>
+  <div class="row"><b>Project files</b><button id="closeTree" aria-label="Close files">×</button></div>
+  <input id="fileFilter" placeholder="Filter by name or path" aria-label="Filter files" type="search">
+  <select id="typeFilter" aria-label="Building type"></select><div id="tree"></div>
+  <div class="row online"><button id="treeFolder" data-icon="folder">Project</button><button id="treeFile" data-icon="file">Python files</button></div>
+ </section>
+ <section id="viewport">
+  <canvas id="city" tabindex="0" aria-label="City. Drag to rotate, Shift drag to pan, scroll to zoom."></canvas>
+  <div id="laptop" aria-hidden="true"></div>
+  <div id="callout" hidden></div>
+  <div id="tools" class="glass">
+   <button id="files" data-icon="tree" title="Browse files (Ctrl+B)">Files</button>
+   <button id="skyline" data-icon="city">Skyline</button><button id="street" data-icon="road">Street</button><button id="map" data-icon="map">Overhead</button>
+   <button id="room" data-icon="room" title="Enter selected room (I)">Inside</button>
+   <button id="ride" data-icon="ride" title="Ride around the district (R)">Ride</button>
+  </div>
+  <div id="controls" class="glass"><button id="reset" title="Reset camera (0)" aria-label="Reset camera" data-icon="reset"></button><button id="plus" title="Zoom in" aria-label="Zoom in">+</button><button id="minus" title="Zoom out" aria-label="Zoom out">−</button></div>
+  <div class="glass mini"><div class="eyebrow">District map <span>↑ N</span></div><canvas id="minimap" width="320" height="230" aria-label="Click to focus nearest building"></canvas></div>
+  <div id="tour" hidden class="glass">
+   <button id="before" aria-label="Previous">‹</button><span id="tourLabel"></span>
+   <button id="after" aria-label="Next">›</button>
+   <button id="tourPause"></button><button id="leave" title="Back to skyline">Exit</button>
+  </div>
+  <button id="climate" class="glass" title="Sky, lighting and weather settings"></button>
+  <div id="hint">Drag to orbit &nbsp; · &nbsp; Shift + drag to pan &nbsp; · &nbsp; Scroll to zoom</div>
+  <div id="empty" hidden></div>
+  <button id="showInfo" hidden data-icon="panel">Inspector</button>
+ </section>
+ <aside id="info">
+  <div id="grip" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize source panel"></div>
+  <div class="inspector">
+  <div class="row"><span id="district" class="eyebrow"></span><button id="collapse" class="icon" aria-label="Hide inspector" title="Hide inspector" data-icon="panel"></button></div>
+  <h1 id="filename"></h1>
+  <div id="path"></div>
+  <div id="meta"></div>
+  <div class="actions"><button id="edit" class="online" data-icon="edit" title="Edit this file (Ctrl+E)">Edit</button><button id="focus" data-icon="focus">Focus</button><button id="jump" class="primary online" data-icon="jump">Open in PyCharm</button></div>
+  <button class="online" id="firstHome" data-icon="folder" hidden>Choose default folder…</button>
+  <div class="roomPane"><div class="row section"><b>Rooms</b><small id="roomCount"></small></div>
+  <div id="rooms"></div></div>
+  <select id="symbol" aria-label="Jump to room"></select>
+  <div id="details"></div>
+  <div class="row sourceTop"><b>Source</b><small id="location"></small>
+    <div class="space"></div><button id="findBtn" title="Find in file (Ctrl+F)" aria-label="Find in file" data-icon="search"></button>
+    <button id="copyBtn" title="Copy entire file" aria-label="Copy entire file" data-icon="copy"></button>
+    <button id="expand" data-icon="wide" title="Toggle wide code view"><span id="expandLabel">Expand</span></button>
+  </div>
+  <div class="row" id="findRow" hidden><input type="search" id="inFile" placeholder="Find text or :line" aria-label="Find in file or go to line"><small id="found"></small><button id="prevHit" aria-label="Previous match">↑</button><button id="nextHit" aria-label="Next match">↓</button><button id="endFind" aria-label="Close find">×</button></div>
+  <div id="source" tabindex="0" aria-label="Read-only Python source"></div>
+  <div class="row codeFoot"><small id="editHint">Python · Preview</small><button class="online" id="quickHome"></button></div>
+  </div>
+ </aside>
+</main>
+<footer><span id="state"></span><span id="counts"></span><button id="limits"></button><span class="space"></span><span id="meter" hidden></span><button id="link"></button><span class="version">v1.0</span></footer>
+<div id="switcher" class="popup" hidden>
+ <div class="row"><b>Switch workspace</b><button class="close" aria-label="Close projects">×</button></div>
+ <button class="online" id="switchFolder" data-icon="folder">Open project folder</button>
+ <button class="online" id="switchFiles" data-icon="file">Open Python files</button>
+ <button id="switchTree" data-icon="tree">Browse current files</button>
+ <button id="setHome" class="online" data-icon="folder">Choose default folder…</button>
+ <button id="demo" class="online" data-icon="city">Nightline demo</button>
+ <div class="eyebrow online">Recently opened</div><div id="history" class="online"></div>
+</div>
+<div id="results" class="popup" hidden><div class="row"><b id="resultTitle"></b><button class="close" aria-label="Close results">×</button></div><div id="matches"></div></div>
+<div id="options" role="dialog" aria-label="City settings" class="popup" hidden><div class="sheetHead">
+ <div class="row"><b>City settings</b><button class="close" aria-label="Close settings">×</button></div>
+ <div id="pages"><button>Interface</button><button>Graphics</button><button>City</button><button>Project</button></div></div>
+ <div class="sheet" id="interface"><div id="themes"></div></div>
+ <div class="sheet" hidden id="graphics"><div class="eyebrow">Building style</div><div id="styles" role="group" aria-label="Building style"></div><div class="eyebrow">Quality preset</div><div id="presets"></div></div>
+ <div class="sheet" hidden id="worldStyle"><div id="skyPreview"><b id="skyTitle"></b><span id="skyDetail"></span></div></div>
+ <div class="sheet" hidden id="projectOptions">
+ <div class="online"><div class="eyebrow">Default folder on this PC</div>
+ <p id="homeName"></p>
+ <button id="chooseHome" data-icon="folder">Choose and open folder…</button>
+ <button id="pinHome">Use current project at startup</button>
+ <button id="clearHome">Start with the demo instead</button>
+ <div class="eyebrow">Project</div>
+ <button id="rescan">Refresh saved files</button>
+ <div class="eyebrow">PyCharm</div>
+ <button id="ide">Choose PyCharm launcher…</button><button id="import">Import XML / SARIF snapshot…</button>
+ <input type="file" hidden id="reports" multiple accept=".sarif,.xml,.json">
+ <button id="watch">Watch an exported report…</button><button id="clear">Clear snapshot and stop watching</button>
+ <p id="report"></p></div>
+ <p id="bounds"></p></div>
+ <div class="sheetFoot"><small id="saved" role="status">Applies immediately</small><button id="defaults">Reset tab</button></div>
+</div>
+<dialog id="arcade" aria-labelledby="arcadeTitle" aria-describedby="howPlay">
+ <div class="gameBar"><strong id="arcadeTitle">VOLT DRIFT</strong><button id="exitGame">Exit <kbd>Esc</kbd></button></div>
+ <div id="levelStats" role="status"></div>
+ <canvas id="board" width="320" height="224" role="img" aria-label="Sliding puzzle"></canvas>
+ <p id="howPlay">Slide until you hit a wall. Collect every gold cell.</p>
+ <div class="gameBar gameKeys">
+  <button id="undoMove">Undo</button>
+  <div id="dpad"><button value="l" aria-label="Left">←</button><button value="u" aria-label="Up">↑</button><button value="d" aria-label="Down">↓</button><button value="r" aria-label="Right">→</button></div>
+  <button id="retryLevel">Reset</button>
+ </div>
+ <button id="nextLevel" hidden>Next level</button>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+ <div class="editHead"><div data-icon="edit" class="editIcon"></div><div class="editPath"><b id="editTitle"></b><small id="fullPath"></small></div>
+ <span id="previewAction"></span><button id="expandEdit" hidden>Expand</button><button id="saveCode" class="primary">Save <kbd>Ctrl S</kbd></button>
+ <button id="doneEdit">Done</button></div>
+ <div class="editTools"><span id="editStatus" aria-live="polite"></span><span class="space"></span>
+ <button id="findEdit" data-icon="search" title="Find (Ctrl+F)">Find</button>
+ <button id="compareCode">Compare disk</button><button id="reloadCode">Reload</button></div>
+ <div id="editSearch" class="row" hidden><input type="search" id="queryCode" placeholder="Find in draft or :line" aria-label="Search draft"><small id="matchCode"></small><button id="backCode">Prev</button><button id="nextCode">Next</button><button id="hideSearch" aria-label="Close search">×</button></div>
+ <div class="editBody"><div id="gutter" aria-hidden="true"><pre></pre></div>
+ <div class="writeArea"><textarea id="draft" aria-label="Python source editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off"></textarea><div id="colorLayer" aria-hidden="true"><pre></pre></div></div>
+ <section id="diskPane" hidden><div class="row"><b>Saved on disk</b><button id="closeDisk" aria-label="Close comparison">×</button></div><textarea id="diskText" wrap="off" aria-label="Current file on disk" readonly></textarea></section></div>
+ <div id="askDiscard" hidden class="row"><span id="askText"></span><span class="space"></span><button id="keepDraft">Keep editing</button><button id="discardDraft">Discard</button></div>
+ <div class="editFoot"><span id="caret"></span><span id="encoding"></span><span class="space"></span>
+ <label>Indent <select id="tabSize"><option value="4">4 spaces</option><option value="2">2 spaces</option><option value="tab">Tabs</option></select></label>
+ <span>Python</span></div>
+</dialog>
+<dialog id="construction" aria-labelledby="buildingTitle">
+ <form id="buildingForm">
+  <h2 id="buildingTitle">New building</h2>
+  <label>Project folder<select id="destination"></select></label>
+  <label>Python filename<input id="newName" required autocomplete="off" spellcheck="false" placeholder="hello.py"></label>
+  <p id="constructionStatus" role="status"></p>
+  <div class="actions">
+   <button type="button" id="cancelBuilding">Cancel</button>
+   <button type="submit" id="buildFile" class="primary">Build &amp; edit</button>
+  </div>
+ </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>const embedded=/*demo*/null;</script><script>const choices=/*display.json*/;
+const limits=/*limits.json*/;
+/*web/ui/settings.js*/
+/*web/buildings/catalog.js*/
+/*web/buildings/pixel.js*/
+/*web/buildings/deco.js*/
+/*web/buildings/shops.js*/
+/*web/buildings/towers.js*/
+/*web/buildings/landmark.js*/
+/*web/city/camera.js*/
+/*web/city/layout.js*/
+/*web/render/shaders.js*/
+/*web/environment/climate.js*/
+/*web/city/tours.js*/
+/*web/interior/laptop.js*/
+/*web/interior/art.js*/
+/*web/interior/furniture.js*/
+/*web/interior/arcade.js*/
+/*web/render/webgl.js*/
+/*web/render/signs.js*/
+/*web/render/geometry.js*/
+/*web/render/draw.js*/
+/*web/render/frames.js*/
+/*web/city/input.js*/</script><script>/*web/ui/workspace.js*/</script><script>/*web/ui/draft.js*/
+/*web/ui/editor.js*/
+/*web/ui/construction.js*/
+/*web/ui/icons.js*/
+/*web/ui/selection.js*/
+/*web/ui/model.js*/
+/*web/ui/transport.js*/
+/*web/ui/app.js*/</script>
+</body></html>

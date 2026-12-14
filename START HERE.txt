@@ -1,0 +1,25 @@
+CODE CITY 1.0  /  WINDOWS
+Made by Codex as a fun project.
+
+1. Extract the whole ZIP to a folder you can keep. Do not run it inside the ZIP.
+2. Double-click Code City.exe. The Complete x64 ZIP includes Python.
+   If you chose the smaller ZIP, install 64-bit Python 3.11-3.14 with Tk first.
+3. Explore the demo, then click Choose default folder to pick your workspace.
+   You can change this under Settings > Project. No signup is needed.
+   Use + New .py in a project folder to build a file and edit it immediately.
+4. Under Settings > Graphics > Building style choose Neon, Pixel or Art Deco.
+5. Pick a building and a function. Choose Inside and click a line on the laptop.
+   Ctrl+S saves to your original .py file. Done returns to the room.
+   Save pending changes in other editors first. Compare disk helps with conflicts.
+
+6. Inside a Pixel building, click the arcade cabinet or press G for Volt Drift.
+   Slide with the arrow keys or WASD. Collect every gold cell. Esc returns to code.
+
+The demo and Preview Demo.html are read-only. For the desktop window use
+Windows 10/11 with WebView2. Launch Code City.cmd is the browser alternative.
+PyCharm is optional. See README.md for keyboard controls, limits and build steps.
+
+Click the weather label or Settings > City to choose from 14 skies. Turn on
+Follow local time and leave Weather on Auto for changing skies and weather.
+Match buildings to sky enables daylight and sunset lighting on buildings.
+Go to Files > All building types to explore 35 styles in Nightline.

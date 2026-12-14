@@ -1,0 +1,6 @@
+{
+  "files": 1200,
+  "bytes": 400000,
+  "pollMs": 1100,
+  "settleMs": 120
+}
