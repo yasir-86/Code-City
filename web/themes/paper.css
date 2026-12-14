@@ -1,0 +1,17 @@
+[data-theme=Paper]>.sample{--a:#4545b1;--sky:#f9faff;--b:#bebef9}
+[data-theme=Paper]>.sample i{background:#eef1ff;border:1px solid #6862ad}
+body[data-theme=Paper]{color-scheme:light;--surface:#ffffff;--field:#eff0fa;--line:#d8ddee;--outline:#b1b8d7;--cyan:#4547b5;--muted:#515977;--ink:#171f42;--base:#f7f8ff;--on:white;--red:#b71c3f;--amber:#974606}
+body[data-theme=Paper] :is(.glass,.popup,#hint){box-shadow:0 4px 14px #20265940}
+body[data-theme=Paper] .kw{color:#69349c}
+body[data-theme=Paper] .str{color:#006651}
+body[data-theme=Paper] .code.found{background:#ffe2a3}
+body[data-theme=Paper] .info{color:#214c99}
+body[data-theme=Paper] .mini canvas{background:#182242;border-radius:5px}
+body[data-theme=Paper] #editor .editBody{background:#fff}
+body[data-theme=Paper] #colorLayer .comment{color:#596484}
+body[data-theme=Paper] {
+  --accent-Ice: #005e9b;
+  --accent-Orchid: #7938ae;
+  --accent-Peach: #964509;
+  --accent-Mint: #006948;
+}

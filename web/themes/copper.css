@@ -1,0 +1,9 @@
+[data-theme=Copper]>.sample{--a:#ffdfa1;--b:#e67b57;--sky:#461c29}
+[data-theme=Copper]>.sample i{background:#31171c;border-radius:8px 8px 0 0}
+body[data-theme=Copper]{--surface:#221a1b;--field:#362726;--line:#594138;--outline:#785444;--cyan:#ffc488;--muted:#d2b6a6;--base:#181214;--ink:#fff1de;--on:#2b1515}
+body[data-theme=Copper] :is(h1,.brand,.sheetHead b){font-family:Georgia,serif;letter-spacing:1px}
+body[data-theme=Copper] header{border-bottom:3px double var(--outline)}
+body[data-theme=Copper] :is(.glass,.popup){border:3px double #94674f;border-radius:5px}
+body[data-theme=Copper] :is(.brand path:last-child){stroke:#c97956}
+body[data-theme=Copper] :is(.section,.sourceTop){border-top:3px double #785444}
+body[data-theme=Copper] .kw{color:#ffbb91}

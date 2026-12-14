@@ -1,0 +1,16 @@
+[data-theme=Glass]>.sample{--a:#efffff;--b:#71cafd;--sky:#44377c}
+[data-theme=Glass]>.sample:after{content:"";position:absolute;inset:7px 11px;background:#ccfcff38;border:1px solid #fff9;border-radius:8px;backdrop-filter:blur(1px)}
+body[data-theme=Glass]{--surface:#16203b;--field:#253052;--line:#cddfff38;--outline:#abccee60;--cyan:#9cf4ff;--muted:#c1d0ea;--base:#10172f;background:radial-gradient(ellipse at 96% 25%,#474379,transparent 45%),linear-gradient(118deg,#152441,#182f46 45%,#161a34)}
+body[data-theme=Glass] :is(.glass,#hint,#callout,#showInfo,#explorer,.popup,#options,aside,#toast){background:linear-gradient(125deg,#29355794,#0a1428a6);backdrop-filter:blur(18px) saturate(145%);border-color:#d8efff55;box-shadow:inset 0 1px #ffffff24,0 12px 26px #02081c3d}
+body[data-theme=Glass] :is(.sheetHead,.sheetFoot){background:#192342ed;backdrop-filter:blur(15px)}
+body[data-theme=Glass] :is(.glass,.popup){border-radius:20px}
+body[data-theme=Glass] :is(button,.searchbox){border-radius:18px}
+body[data-theme=Glass] :is(#source,.searchbox,#pages,#presets){background:#0a112977}
+/* Continue the same 3D panorama under the frosted inspector. */
+body[data-theme=Glass] #viewport{overflow:visible}
+body[data-theme=Glass] #city{width:100vw}
+body[data-theme=Glass] #info{z-index:1;background:linear-gradient(140deg,#1725407d,#060f28a8);backdrop-filter:blur(8px) saturate(150%)}
+body[data-theme=Glass] .code .lineNo{border-radius:0}
+body[data-theme=Glass] #source{background:#091125b5}
+body[data-theme=Glass] #options{background:#0d1832cb}
+body[data-theme=Glass] #tools,body[data-theme=Glass] .mini{background:#0b193486}

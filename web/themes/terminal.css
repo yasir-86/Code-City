@@ -1,0 +1,10 @@
+[data-theme=Terminal]>.sample{--a:#76ffc2;--b:#008858;--sky:#001912}
+[data-theme=Terminal]>.sample i{background:repeating-linear-gradient(#031e19 0 2px,#46d898 2px 3px)}
+body[data-theme=Terminal]{--surface:#061912;--field:#0a261d;--line:#194834;--outline:#29674c;--cyan:#74ffb0;--muted:#89beab;--base:#020d0b;--ink:#b6f7d8;--on:#061b12;font-family:Consolas,monospace}
+body[data-theme=Terminal] :is(.brand,.eyebrow,h1){color:var(--cyan);text-shadow:0 0 10px #58ffac44}
+body[data-theme=Terminal] :is(.section b,h1,.brand):before{content:"> ";color:var(--cyan)}
+body[data-theme=Terminal] :is(aside,header,footer){background:repeating-linear-gradient(#091c15 0 2px,#05160f 2px 4px)}
+body[data-theme=Terminal] .brand svg{display:none}
+body[data-theme=Terminal] :is(.kw,.str){color:#76ffbc}
+body[data-theme=Terminal] .brand:before{margin-right:0}
+body[data-theme=Terminal] .brand{gap:1px}
