@@ -16,7 +16,7 @@ const palettes={
 };
 const sheets=[
  {theme:'Style',accent:'Accent',font:'Source text',minimap:'District map',label:'Selected file label',hints:'Camera hints',meter:'FPS counter'},
- {architecture:'Building style',fps:'Max FPS',idle:'Idle FPS',scale:'Render scale',bloom:'Neon glow',backdrop:'Background buildings',streets:'Street detail',traffic:'Traffic',motion:'Motion'},
+ {architecture:'Building style',fps:'Max FPS',idle:'Idle FPS',scale:'Render scale',bloom:'Neon glow',backdrop:'Background buildings',streets:'Street detail',traffic:'Traffic',motion:'Motion',runAnimation:'Run animation',runSpeed:'Run duration',runLight:'Running building lights'},
  {realTime:'Follow local time',sky:'Sky',linkedSky:'Match buildings to sky',weather:'Weather',districts:'District lights',height:'Building height',windows:'Lit windows',rideSpeed:'Ride speed'},
  {}
 ];
@@ -127,7 +127,7 @@ function initSettings(saved){
      else{
        const list=[...choices[k]].sort((a,b)=>Number(a)-Number(b));
        for(const v of list){
-         const suffix=({font:' px',scale:v==='Auto'?'':'%',rideSpeed:'×'})[k]||'';
+         const suffix=({runSpeed:' ms',font:' px',scale:v==='Auto'?'':'%',rideSpeed:'×'})[k]||'';
          input.append(new Option(k==='idle'&&v==='0'?'0 · On demand':v+suffix,v))
        }
      }

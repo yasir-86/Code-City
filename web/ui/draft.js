@@ -4,6 +4,8 @@ const editor=$('editor'),draft=$('draft');
 const normalized=s=>s.replace(/\r\n?/g,'\n');
 const changedDraft=()=>editing&&draft.value!==editing.baseline;
 function refreshEditing(fresh){
+ if(fresh)resetConsole();
+ $('runFile').hidden=!!data.is_demo||!!embedded;
  $('edit').hidden=!!data.is_demo;
  $('firstHome').hidden=!data.is_demo||!!data.home;
  $('quickHome').hidden=!$('firstHome').hidden;

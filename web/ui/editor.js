@@ -20,6 +20,7 @@ async function startEdit(reload=false,atLine=line){
  draft.value=editing.baseline;
  fitDesk();
  if(!editor.open)editor.showModal();
+ dockConsole();
  if(fromScreen&&selected===target.path&&line!==at)goLine(at);
  editMessage('Up to date');setEditorBusy(false);changedText();
  const lines=editing.rows,row=clamp(at-1,0,lines.length-1);
@@ -66,7 +67,7 @@ async function leaveEdit(mode,confirmed=false){
  if(deskWidth&&!changedDraft()&&(n-1)*24>=draft.scrollTop-14&&n*24+14<=draft.scrollTop+draft.clientHeight){
    returnScroll={path:target,line:n,top:draft.scrollTop}
  }
- editing=null;editor.close();fitDesk();draft.value='';$('diskText').value='';
+ editing=null;editor.close();dockConsole();fitDesk();draft.value='';$('diskText').value='';
  setEditorBusy(false);
  if(selected===target&&selectedBuilding())goLine(n);
  if(inside){terminalKey=null;canvas.focus()}else $('edit').focus()
@@ -148,6 +149,7 @@ function initEditor(){
  editor.oncancel=e=>{e.preventDefault();leaveEdit('close')};
  window.addEventListener('beforeunload',e=>{if(changedDraft()){e.preventDefault();e.returnValue=true}});
  window.addEventListener('keydown',e=>{
+   if($('runTrust').open)return;
    const k=e.key.toLowerCase();
    if($('arcade').open||$('construction').open)return;
    if(!editor.open){
