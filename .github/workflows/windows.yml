@@ -21,5 +21,5 @@ jobs:
         run: python -B -X utf8 build.py release --compile
       - name: Check archive integrity
         run: |
-          python -B -m zipfile -t release/Code-City-v1.0-Windows.zip
-          python -B -m zipfile -t release/Code-City-v1.0-Source.zip
+          python -B -m zipfile -t release/Code-City-v1.1-Windows.zip
+          python -B -m zipfile -t release/Code-City-v1.1-Source.zip
