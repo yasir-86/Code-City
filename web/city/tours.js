@@ -114,7 +114,7 @@ function locateRide(){
    a+=phi;s-=phi*r;if(s<=0)break
  }
  camera.x=b.block.x+x;camera.z=b.block.z+z;
- camera.y=.81;camera.pitch=-.27+lookY;
+ camera.y=.235;camera.pitch=-.085+lookY;
  // The view basis uses clockwise azimuth measured from the negative Z axis.
- camera.yaw=-Math.PI/2-a-.27+lookX
+ camera.yaw=-Math.PI/2-a-.12+lookX
 }
