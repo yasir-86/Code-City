@@ -10,13 +10,20 @@ uniform float centerDepth,shift;
 uniform bool interior;
 uniform vec3 roomR,roomF;
 uniform vec2 deskOffset;
+uniform vec3 laneOrigin;
 out vec2 uv;
 out vec3 world,color;
 flat out vec4 m;
 void main(){
  world=interior?eye+roomR*(p.x+deskOffset.x)+vec3(0.,p.y+deskOffset.y,0.)-roomF*p.z:p;
  if(meta.x==12.)world+=R*((coord.x-.5)*meta.w);
- if(meta.x==6.||meta.x==7.)world.x+=(mod(time*1.28+meta.z,10.)-5.)*meta.w;
+ if(meta.x==6.||meta.x==7.){
+   bool vertical=laneOrigin.z>0.;
+   float lengthOfRoad=vertical?7.:10.;
+   world.x+=(mod(time*1.28+meta.z+laneOrigin.z,lengthOfRoad)-lengthOfRoad*.5)*meta.w;
+   if(vertical)world.xz=vec2(-world.z,world.x);
+   world.xz+=laneOrigin.xy;
+ }
  vec3 d=world-eye;
  if(meta.x==8. || meta.x==9.){
    // Lower the peripheral rooftops towards the camera to keep file buildings visible.
@@ -34,7 +41,8 @@ in vec3 color,world;
 flat in vec4 m;
 uniform highp sampler2D lamps;
 uniform sampler2D signs,crests,roomArt;
-uniform int excludeID;
+uniform int excludeID,runID;
+uniform vec2 runLight;
 uniform float time,farFog,occupancy,traffic;
 uniform vec3 sunDir,horizon,lightColor;
 uniform vec2 lightLevel;
@@ -139,6 +147,13 @@ void main(){
       if(st.g>.2 && fire>.87 && abs(fy-fract(t*.55+fire))<.06)c=vec3(1.);
    }
    if(st.b>.2)c=mix(vec3(.42,.035,.09),vec3(1.,.18,.23),win);
+   if(id==runID && !alert){
+     float phase=runLight.x;
+     float wave=exp(-abs(uv.y+phase*1.4-1.2)*12.);
+     vec3 neon=mix(vec3(.04,1.,.64),vec3(1.,.1,.19),runLight.y);
+     c=mix(c,neon,.13+.58*win)+neon*(wave+.17*phase);
+     c+=vec3(.68,.94,1.)*wave*win;
+   }
    if(id==selected && floorID==room){
      if(st.r+st.g<.1)c+=vec3(.09,.36,.41);
      if(min(fy,1.-fy)<.045)c=vec3(.88,1.,1.);
@@ -197,6 +212,12 @@ void main(){
      c+=vec3(.14,.3,.32)*step(.955,fract(uv.y-.4*time));
    }
    pixel=vec4(c,.25);return;
+ }
+ if(kind==0 && id==runID){
+   // Carry the scan up spires, roof trims and low shop signs.
+   vec3 glow=mix(vec3(.04,1.,.67),vec3(1.,.08,.18),runLight.y);
+   float stripe=pow(max(0.,cos(world.y*6.+runLight.x*16.)),8.);
+   c+=glow*(.09+runLight.x*stripe*.65+max(color.r,color.b)*.3);
  }
  if(!alert){
    float storm=float(weather!=0);

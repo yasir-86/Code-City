@@ -34,7 +34,8 @@ function frame(now) {
   if (covered && !dirty) return;
   const animate = motionEnabled();
   const rideActive = !covered && rideIsMoving();
-  const active = dirty || rideActive;
+  const runEffect = !covered && animate && now < flashEnd;
+  const active = dirty || rideActive || runEffect;
   const idleHz = Number(display.idle);
   if (!active && (!animate || !idleHz)) return;
 
@@ -70,7 +71,7 @@ function frame(now) {
   dirty = false;
   lastFrame = now;
   if (covered) return;
-  if (rideActive || weatherLoop) {
+  if (rideActive || weatherLoop || runEffect) {
     if (interval > 19) timer = setTimeout(scheduleFrame, Math.max(0, deadline - performance.now() - 12));
     else scheduleFrame();
   } else if (animate && world && city.length && idleHz) {

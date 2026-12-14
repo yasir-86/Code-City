@@ -77,17 +77,21 @@ function updateMeshes(edits){
     box(x-2.69,z+dir*3.3,.048,.048,.1,.53,metal);
     sign(x-2.69,z+dir*3.3,.57,dir*1.35,.23,c,(g.name.split('/').pop()+'  /  '+(dir===1?'E':'W')));
     }
-    if(!display.traffic)continue;
+   }
+   if(display.traffic)cars(x,z+4.5,c,hash(g.name)%10);
+ }
+ function cars(x,z,c,seed){
+   for(const dir of [-1,1]){
     for(let j=0;j<2;j++){
-     let t=hash(g.name)%10+j*5+(dir+1)*.8;
-     const Z=z+4.5+dir*.37;
+     const t=seed+j*5+(dir+1)*.8;
+     const Z=z+dir*.37;
      for(const s of [-1,1]){
        const a=x+s*.24,b=x+s*(s===dir?1.15:.68);
        quad([a,.012,Z-.16],[b,.012,Z-.23],[b,.012,Z+.23],[a,.012,Z+.16],s===dir?ice:pink,7,0,t,dir)
      }
-     box(x,Z,.54,.23,.04,.14,[.12,.15,.23],0,6,t,dir);
-     box(x,Z,.32,.227,.18,.067,black,0,6,t,dir);
-     box(x,Z,.24,.229,.247,.012,roof,0,6,t,dir);
+     box(x,Z,.54,.23,.04,.14,j ? [.19,.38,.55] : [.48,.19,.43],0,6,t,dir);
+     box(x,Z,.32,.227,.18,.067,[.065,.12,.21],0,6,t,dir);
+     box(x,Z,.24,.229,.247,.012,scaleColor(c,.75),0,6,t,dir);
      for(const s of [-1,1]){
        box(x+.164*s,Z,.09,.246,.016,.086,black,0,6,t,dir);
        box(x+.164*s,Z,.046,.25,.036,.047,roof,0,6,t,dir);
@@ -147,6 +151,14 @@ function updateMeshes(edits){
  total=cursor/12;
  for(const g of blocks){
    const start=cursor/12;if(display.streets!=="Off"||display.traffic)details(g);ranges.push({g,start,count:cursor/12-start});
+ }
+ // Reuse one extra pair of lanes on the sides of the active Ride block.
+ // No per-block vertex cost for side traffic on large projects.
+ rideLanes=null;
+ if(display.traffic){
+   const start=cursor/12;
+   cars(0,0,ice,2);
+   rideLanes={start,count:cursor/12-start}
  }
  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,vertices.subarray(0,cursor),gl.STATIC_DRAW);
  uploadSigns();

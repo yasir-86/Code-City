@@ -13,7 +13,11 @@ function draw(time,hit=false){
  let u=use(world);climateUniforms(u,true);
  gl.uniform1i(u('architecture'),choices.architecture.indexOf(display.architecture));
  gl.uniform1f(u('occupancy'),display.windows==='Sparse'?-.23:display.windows==='Busy'?.24:0);
- gl.uniform1f(u('traffic'),+display.traffic);
+ gl.uniform1f(u('traffic'),display.traffic && camera.mode!=='ride' ? 1 : 0);
+ const running = program && plots.get(program.path);
+ const pulse = display.runAnimation && motionEnabled() ? Math.max(0, (flashEnd-performance.now())/Number(display.runSpeed)) : 0;
+ gl.uniform1i(u('runID'),running && (pulse || (display.runLight && (program.active || program.showResult))) ? running.id : -1);
+ gl.uniform2f(u('runLight'),pulse,program?.failed ? 1 : 0);
  gl.uniform1f(u('centerDepth'),Math.hypot(eye[0]-camera.x,eye[2]-camera.z));
  const inside=camera.mode==='room'&&sel;
  gl.uniform1i(u('excludeID'),inside?sel.id:-1);
@@ -37,7 +41,18 @@ function draw(time,hit=false){
  if(total>startAt)gl.drawArrays(gl.TRIANGLES,startAt,total-startAt);
  for(const {g,start,count} of ranges){
    const [x,y,z]=project(g.x,0,g.z),p=height*focal*4/Math.max(z,1);
-   if(z>-7&&z<(display.streets==="Near"?26:65)&&x>-p&&y>-p&&x<renderWidth+p&&y<height+p)gl.drawArrays(gl.TRIANGLES,start,count)
+   if(Math.hypot(eye[0]-g.x,eye[2]-g.z)<9 || z>-7&&z<(display.streets==="Near"?26:65)&&x>-p&&y>-p&&x<renderWidth+p&&y<height+p)gl.drawArrays(gl.TRIANGLES,start,count)
+ }
+ if(camera.mode==='ride' && sel && rideLanes){
+   const {x,z}=sel.block;
+   const lanes=(dx,dz,rotation)=>{
+     gl.uniform3f(u('laneOrigin'),dx,dz,rotation);
+     gl.drawArrays(gl.TRIANGLES,rideLanes.start,rideLanes.count)
+   };
+   // Each block already supplies the road on its south edge.
+   if(!blocks.some(g=>g.x===x && g.z===z-9))lanes(x,z-4.5,0);
+   lanes(x-6,z,1);lanes(x+6,z,3);
+   gl.uniform3f(u('laneOrigin'),0,0,0)
  }
  if(!inside)hideLaptop();
  if(inside){

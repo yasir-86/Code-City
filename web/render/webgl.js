@@ -1,3 +1,4 @@
+let rideLanes;
 const uniforms = new WeakMap();
 
 let blockers=[],world,post,buffer,framebuffer,depth,scene,lights,atlas,total,ranges=[],factor=1;
