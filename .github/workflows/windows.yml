@@ -1,0 +1,25 @@
+name: Windows checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run offline unit tests
+        run: python -B -X utf8 -m unittest discover -s tests
+      - name: Compile launcher and verify the offline build
+        run: python -B -X utf8 build.py release --compile
+      - name: Check archive integrity
+        run: |
+          python -B -m zipfile -t release/Code-City-v1.0-Windows.zip
+          python -B -m zipfile -t release/Code-City-v1.0-Source.zip
