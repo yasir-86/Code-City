@@ -1,0 +1,22 @@
+#construction {
+  width: min(420px, 92vw);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 20px 80px #0009;
+}
+#construction::backdrop { background: #030814aa; }
+#buildingForm { display: grid; gap: 14px; grid-template-columns: minmax(0,1fr); }
+#buildingForm h2 { margin: 0; color: var(--cyan); font-size: 20px; }
+#buildingForm label { display: grid; gap: 6px; min-width: 0; }
+#buildingForm :is(select,input) {
+  width: 100%; min-width: 0; padding: 10px; border-radius: 6px;
+  color: var(--ink); background: var(--field); border: 1px solid var(--outline);
+}
+#buildingForm .actions { justify-content: flex-end; gap: 10px; }
+#constructionStatus { line-height: 1.5; margin: 0; overflow-wrap: anywhere; }
+#newBuilding { white-space: nowrap; color: var(--cyan); }
+#empty button { display: block; margin: 12px auto 0; }
+@media (max-width: 1120px) { #newBuilding span { display: none } }

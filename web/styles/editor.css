@@ -1,0 +1,103 @@
+@font-face{font-family:CityBits;src:url(data:font/ttf;base64,/*city-font*/) format("truetype");font-display:swap}
+#editor{padding:0;width:min(94vw,1300px);height:min(90vh,1000px);max-width:96vw;max-height:96vh;background:var(--surface);color:var(--ink);border:1px solid var(--outline);border-radius:14px;box-shadow:0 28px 100px #000b;overflow:hidden}
+#editor[open]{display:flex;flex-direction:column}
+#editor::backdrop{background:#02051399;backdrop-filter:blur(4px)}
+#editor :is(.editHead,.editTools,.editFoot,#askDiscard,#editSearch){display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line)}
+#editor button{padding:8px 12px}
+#editor .editTools{font-size:13px;gap:6px;padding:5px 12px 5px 20px}
+#editor kbd{color:inherit;border-color:currentColor;opacity:.76}
+#editor button:disabled{opacity:.58;cursor:default}
+#editor #saveCode{background:var(--cyan);color:var(--on);font-weight:700}
+#editor #doneEdit{border:1px solid var(--outline)}
+#editor .editPath{flex:1;overflow:hidden}
+#editor .editPath>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.editIcon{color:var(--cyan)}
+.editIcon svg{width:23px;height:23px}
+#editor .editFoot{font:13px Consolas,monospace;border:0;border-top:1px solid var(--line);padding:5px 18px;gap:18px;color:var(--muted)}
+.editFoot label{white-space:nowrap}
+.editFoot select{width:auto;color:var(--ink);padding:5px}
+#editStatus{overflow-wrap:anywhere;max-height:62px;overflow:auto}
+#editStatus:not(.error),#caret,#quickHome{color:var(--cyan)}
+#homeName{overflow-wrap:anywhere}
+#quickHome{font-size:12px;padding:4px}
+#editor .editBody{flex:1;display:flex;min-height:0;overflow:hidden;background:color-mix(in srgb,var(--surface) 76%,#030917)}
+#editor textarea,#gutter pre{font:var(--codeSize)/24px Consolas,"Cascadia Mono",monospace;tab-size:4;margin:0;padding:14px;border:none}
+#editor textarea{display:block;flex:1;width:0;resize:none;white-space:pre;overflow:auto;outline:none;color:var(--ink);caret-color:var(--cyan);background:transparent}
+#editor textarea:focus{box-shadow:inset 0 2px var(--cyan)}
+#editor textarea::selection{background:color-mix(in srgb,var(--cyan) 36%,transparent)}
+#gutter{flex:none;overflow:hidden;width:70px;background:var(--field);border-right:1px solid var(--line);text-align:right;color:var(--muted);user-select:none}
+#gutter pre{padding:14px 8px;font-size:13px}
+#diskPane{display:flex;flex-direction:column;width:48%;border-left:2px solid var(--outline)}
+#diskPane>.row{padding:0 8px;background:var(--field)}
+#editor #diskText{width:100%;color:var(--muted)}
+#editor #askDiscard{border-top:1px solid var(--amber);color:var(--amber)}
+#editor #discardDraft{background:var(--amber);color:#130f1d}
+#editor #queryCode{padding:7px 11px;border:1px solid var(--outline);background:var(--field);color:var(--ink)}
+#editor #editSearch{padding:5px 14px}
+#edit{background:var(--field);color:var(--cyan);font-weight:bold}
+.actions button{padding:8px 6px;gap:5px}
+.actions #jump{min-width:0}
+.inspector{container-type:inline-size}
+@container (max-width:355px){.actions button{padding:8px 6px}.actions button svg{display:none}.actions{gap:5px}}
+@media(max-width:980px){.wide .actions button{padding:7px}.wide .actions button svg{display:none}}
+@media(max-width:850px){#editor{width:96vw;height:95vh}#editor .editFoot{gap:10px}#editor button{padding:7px}#editor .editTools{flex-wrap:wrap}#editor .editTools #editStatus{flex:1}#editor .editTools .space{display:none}}
+
+.writeArea{flex:1;position:relative;min-width:0;overflow:hidden}
+#editor .writeArea #draft{width:100%;height:100%;background-image:linear-gradient(color-mix(in srgb,var(--cyan) 7%,transparent),color-mix(in srgb,var(--cyan) 7%,transparent));background-repeat:no-repeat;background-size:100% 24px}
+#colorLayer{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;display:none}
+#colorLayer pre{margin:0;padding:14px;font:var(--codeSize)/24px Consolas,"Cascadia Mono",monospace;white-space:pre;tab-size:4;color:var(--ink)}
+#editor .writeArea #draft,#colorLayer pre{font-variant-ligatures:none}
+@media(forced-colors:none){
+ #editor .writeArea.colored:not(.composing) #draft{color:transparent}
+ #editor .writeArea.colored:not(.composing) #colorLayer{display:block}
+}
+#info .actions button{flex:1 1 auto;min-width:max-content}
+#info .actions #jump{flex:2 0 auto}
+#info .actions{flex-wrap:wrap}
+#info .actions #edit{font-weight:700}
+@container(max-width:390px){#info .actions button{padding:7px 6px;font-size:12px}}
+
+
+#firstHome{margin-top:10px;width:100%;border:1px dashed var(--outline);color:var(--cyan);font-size:13px}
+#firstHome:hover{background:var(--field)}
+.wide #firstHome{display:none}
+@media(max-height:680px){#firstHome{margin-top:5px;padding:5px}}
+
+.atDesk #viewport>:not(#city){visibility:hidden}
+#editor.onScreen{position:fixed;inset:var(--deskTop) auto auto var(--deskLeft);margin:0;width:var(--deskWidth);height:calc(var(--deskWidth)*.6);border:1px solid var(--outline);border-radius:0;box-shadow:0 0 22px #45dcff36}
+#editor.onScreen::backdrop{background:transparent;backdrop-filter:none}
+#editor.onScreen :is(.editHead,.editTools,.editFoot){padding:5px 12px;gap:8px}
+#editor.onScreen button{padding:6px 9px}
+#editor.onScreen .editHead{background:var(--field)}
+#editor.onScreen #expandEdit{color:var(--cyan)}
+#editor.onScreen .editTools{font-size:12px}
+
+#arcade{color:#faf7ff;background:#191538;border:2px solid #66faff;box-shadow:0 0 0 5px #211945,0 0 0 7px #fe5d9b,0 24px 80px #000b;padding:16px;width:min(96vw - 24px,650px,114vh - 264px);min-width:300px;max-height:94vh;font:15px Consolas,monospace}
+#arcade::backdrop{background:#080725ad;backdrop-filter:blur(3px)}
+#arcade .gameBar,#dpad{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#arcadeTitle{font:normal clamp(16px,3vh,25px) CityBits,monospace;color:#fff38e;text-shadow:2px 3px #ef3d89}
+#arcade button{background:#39296b;color:white;justify-content:center;padding:8px 12px;border:1px solid #6956ac;box-shadow:0 3px #0b0926;font:14px Consolas,monospace}
+#arcade kbd{color:#bdb8eb}
+#arcade button:disabled{opacity:.48}
+#arcade button:focus-visible,#arcade button:hover{outline:2px solid #8ff9ff}
+#arcade #dpad button{padding:6px 14px;font-size:21px}
+#levelStats{color:#87ffd1;padding:10px 0;white-space:pre;text-align:center}
+#board{display:block;width:100%;height:auto;image-rendering:pixelated;border:4px solid #0a0923}
+#howPlay{font:14px Consolas,monospace;text-align:center;margin:9px 0 12px;color:#dad4fa}
+#arcade #nextLevel{background:#92ffd9;color:#150e31;width:100%;margin:12px 0 0;font-weight:bold}
+@media(max-height:650px),(max-width:570px){
+ #arcade{padding:9px;font-size:12px;width:max(310px,min(90vw,108vh - 208px))}
+ #arcade #dpad button{padding:4px 8px;font-size:17px}
+ #arcade button{padding:5px;font-size:12px}
+ #howPlay{font-size:12px;margin:5px 0}
+ #levelStats{padding:6px 0}
+}
+
+#laptop{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#editor.preview{display:flex;flex-direction:column;position:absolute;inset:0 auto auto 0;transform-origin:0 0;max-height:none;max-width:none;box-shadow:none;pointer-events:none}
+#editor.preview .editHead button,#editor.preview .editTools button,#editor.preview .editFoot label,#previewAction{display:none}
+#editor.preview #previewAction{display:block;padding:6px 10px;background:var(--cyan);color:var(--on);font-weight:bold}
+#editor.preview .editTools{height:43px}
+#editor.preview #editStatus{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#editor.preview .editFoot{height:40px}
+#editor.preview textarea{box-shadow:inset 0 2px var(--cyan)}
